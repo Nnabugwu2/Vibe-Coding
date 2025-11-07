@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Block Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Using a style tag for complex background animations not easily replicable with Tailwind utilities */
+      body::before {
+        content: '';
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(139, 115, 85, 0.04) 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: gridMove 20s linear infinite;
+        z-index: -1;
+      }
+      @keyframes gridMove {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+      }
+      .bg-shape {
+        position: fixed;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(188, 143, 107, 0.1), rgba(139, 115, 85, 0.1));
+        backdrop-filter: blur(2px);
+        animation: float 20s ease-in-out infinite;
+        z-index: -1;
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-30px) rotate(5deg); }
+      }
+      @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .animate-fade-in-down { animation: fadeInDown 0.8s ease-out backwards; }
+      .animate-fade-in-up { animation: fadeInUp 0.8s ease-out backwards; }
+      .animate-slide-in { animation: slideIn 0.5s ease-out; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body class="bg-gradient-to-br from-[#f5e6d3] via-[#e8d5c4] to-[#d4b5a0] min-h-screen relative overflow-x-hidden font-sans text-[#5d4e37]">
+    <div class="bg-shape" style="width: 300px; height: 300px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="bg-shape" style="width: 200px; height: 200px; top: 60%; right: 15%; animation-delay: 5s;"></div>
+    <div class="bg-shape" style="width: 150px; height: 150px; bottom: 10%; left: 20%; animation-delay: 10s;"></div>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </body>
+</html>

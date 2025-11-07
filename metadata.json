@@ -1,0 +1,5 @@
+{
+  "name": "Professional Block Calculator",
+  "description": "An advanced tool for civil engineering professionals to accurately calculate block and material requirements for construction projects. Features include multi-wall input, deductions for openings, custom block and mortar specifications, and a detailed material breakdown.",
+  "requestFramePermissions": []
+}
